@@ -3,6 +3,17 @@
   "environment": "development",
   "timezone": "UTC",
   "simulation_mode": true,
+  "vision": {
+    "detector_model_path": "",
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.45,
+    "network_width": 640,
+    "network_height": 640,
+    "class_map": ["Car", "Motorcycle", "Bus", "Truck"],
+    "tracking_min_iou": 0.25,
+    "tracking_max_missing_frames": 8,
+    "tracking_history_limit": 128
+  },
   "paths": {
     "database": "data/events.db",
     "evidence_root": "data/evidence",

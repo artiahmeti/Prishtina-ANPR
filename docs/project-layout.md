@@ -1,6 +1,6 @@
 # Project layout
 
-The Phase 1 foundation has created the directories and contracts; source implementation is intentionally staged in later phases.
+Phase 1 established the directory and configuration contracts. Phase 2 has added the C++ ingest, detector/tracker, rules, and legal-interface implementation plus deterministic simulations.
 
 ```text
 .
@@ -44,7 +44,7 @@ The Phase 1 foundation has created the directories and contracts; source impleme
     └── logs/
 ```
 
-CMake has an interface-only `prishtina_foundation` target in Phase 1. Phase 2 adds C++ ingest/vision/rules targets and tests; Phase 3 adds ANPR/evidence/database; Phase 4 adds the REST API, calibration tool, and dashboard. Build outputs belong under `build/`; runtime data is excluded from source control. A `.gitignore` for build/runtime files must be added before those files are generated.
+CMake contains `prishtina_foundation` and the Phase 2 `prishtina_core` target. Phase 3 adds ANPR/evidence/database; Phase 4 adds the REST API, calibration tool, and dashboard. Build outputs belong under `build/`; runtime data is excluded from source control.
 
 ## Dependency contract
 

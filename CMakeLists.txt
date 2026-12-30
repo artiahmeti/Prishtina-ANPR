@@ -8,11 +8,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(ANPR_WITH_OPENCV "Enable OpenCV image/video integration" ON)
 option(ANPR_WITH_ONNXRUNTIME "Enable ONNX Runtime inference integration" OFF)
 option(ANPR_WITH_TESSERACT "Enable Tesseract OCR integration" OFF)
-option(ANPR_BUILD_TESTS "Build tests when implementation is added" OFF)
+option(ANPR_BUILD_TESTS "Build simulation tests" ON)
 option(ANPR_ENABLE_GPU "Enable provider-specific GPU execution when available" OFF)
+if(ANPR_ENABLE_GPU AND NOT ANPR_WITH_ONNXRUNTIME)
+  message(FATAL_ERROR "ANPR_ENABLE_GPU requires ANPR_WITH_ONNXRUNTIME=ON")
+endif()
 
-# Phase 1 deliberately defines the dependency contract only. Processing targets
-# are added with their source files in Phase 2 and later.
 add_library(prishtina_foundation INTERFACE)
 target_compile_features(prishtina_foundation INTERFACE cxx_std_20)
 
@@ -39,9 +40,32 @@ if(ANPR_WITH_TESSERACT)
   target_link_libraries(prishtina_foundation INTERFACE Tesseract::libtesseract)
 endif()
 
-if(ANPR_BUILD_TESTS)
-  enable_testing()
-  message(STATUS "ANPR_BUILD_TESTS requested; test targets arrive with Phase 2/3 implementations")
+add_library(prishtina_core
+  src/ingest/video_source.cpp
+  src/vision/detector.cpp
+  src/vision/tracker.cpp
+  src/rules/zone_manager.cpp
+  src/rules/violation_engine.cpp
+  src/legal/legal_engine.cpp
+)
+target_include_directories(prishtina_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(prishtina_core PUBLIC prishtina_foundation)
+target_compile_definitions(prishtina_core PUBLIC $<$<BOOL:${ANPR_WITH_OPENCV}>:ANPR_WITH_OPENCV=1>)
+
+if(ANPR_WITH_ONNXRUNTIME)
+  target_sources(prishtina_core PRIVATE src/vision/onnx_detector.cpp)
+  target_compile_definitions(prishtina_core PUBLIC ANPR_WITH_ONNXRUNTIME=1)
+  if(ANPR_ENABLE_GPU)
+    target_compile_definitions(prishtina_core PRIVATE ANPR_ENABLE_GPU=1)
+  endif()
 endif()
 
-message(STATUS "Configured Phase 1 foundation; no processing executable is defined yet")
+if(ANPR_BUILD_TESTS)
+  enable_testing()
+  add_executable(anpr_simulation_tests tests/simulation/core_simulation.cpp)
+  target_link_libraries(anpr_simulation_tests PRIVATE prishtina_core)
+  add_test(NAME anpr_simulation_tests COMMAND anpr_simulation_tests)
+  set_tests_properties(anpr_simulation_tests PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+endif()
+
+message(STATUS "Configured Phase 2 C++ core; model execution is optional")
