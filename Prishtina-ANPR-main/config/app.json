@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "environment": "development",
+  "timezone": "UTC",
+  "simulation_mode": true,
+  "vision": {
+    "detector_model_path": "",
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.45,
+    "network_width": 640,
+    "network_height": 640,
+    "class_map": ["Car", "Motorcycle", "Bus", "Truck"],
+    "tracking_min_iou": 0.25,
+    "tracking_max_missing_frames": 8,
+    "tracking_history_limit": 128
+  },
+  "paths": {
+    "database": "data/events.db",
+    "evidence_root": "data/evidence",
+    "logs": "data/logs"
+  },
+  "retention": {
+    "pending_review_days": 30,
+    "resolved_event_days": 90,
+    "policy_id": "UNSET_DEPLOYMENT_POLICY"
+  },
+  "security": {
+    "require_authentication": true,
+    "allow_demo_identity": false,
+    "secret_source": "environment_or_os_secret_store",
+    "evidence_access_log": true
+  }
+}
