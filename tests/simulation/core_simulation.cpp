@@ -1,10 +1,14 @@
 #include "prishtina/ingest/video_source.hpp"
+#include "prishtina/anpr/plate_recognizer.hpp"
+#include "prishtina/evidence/evidence_package.hpp"
 #include "prishtina/legal/legal_engine.hpp"
 #include "prishtina/rules/violation_engine.hpp"
 #include "prishtina/vision/detector.hpp"
 #include "prishtina/vision/tracker.hpp"
 
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 
@@ -99,6 +103,22 @@ int main(){
     ViolationCandidate candidate;candidate.type=ViolationType::PotentialBusLane;
     auto assessment=legal.assess(candidate,"BUS_LANE",at(1));
     expect(assessment.status=="LEGAL_REFERENCE_UNVERIFIED"&&!assessment.fine_displayable,"unverified rule has no legal recommendation or fine");
+    // 15. Plate normalization and weighted multi-frame recognition.
+    PlateRecognizer plates({{"kosovo","^[0-9]{2}-[0-9]{3}-[A-Z]{2}$"}},3,2,.5);
+    expect(PlateRecognizer::normalize(" 01-123-ab ")=="01-123-AB","plate normalization preserves structure and uppercases");
+    const std::vector<PlateObservation> reads{{"01-123-ab",.9,.8,at(1),1},{"01-123-AB",.8,.9,at(2),2},{"01-128-AB",.99,.9,at(3),3}};
+    const auto plate=plates.vote(reads);
+    expect(plate.status=="RECOGNIZED"&&plate.text=="01-123-AB"&&plate.supporting_observations==2,"multi-frame plate vote resolves consistent observations");
+    expect(plates.vote({reads[0]}).text=="UNREADABLE","single observation below support threshold stays unreadable");
+    // 16. Evidence package writes immutable artifacts and detects tampering.
+    const auto evidence_root=(std::filesystem::temp_directory_path()/"prishtina_anpr_simulation").string();
+    std::filesystem::remove_all(evidence_root);
+    EvidencePackage package;std::vector<EvidenceFileRecord> records;
+    expect(package.create(evidence_root,"event-1",{{"raw_scene.jpg",{1,2,3}},{"scene_wide.jpg",{4,5,6}},{"vehicle_crop.jpg",{7,8}},{"plate_crop.jpg",{9,10}}},"{}",error,&records),"evidence package writes artifacts and manifest");
+    expect(records.size()==5&&package.verify(evidence_root,"event-1",error),"evidence hashes verify before modification");
+    { std::ofstream tamper(std::filesystem::path(evidence_root)/"event-1"/"raw_scene.jpg",std::ios::binary|std::ios::trunc);tamper<<"bad"; }
+    expect(!package.verify(evidence_root,"event-1",error),"evidence verification rejects modified artifact");
+    std::filesystem::remove_all(evidence_root);
     std::cout<<"Simulation checks passed: "<<checks<<"\n";
     return EXIT_SUCCESS;
   } catch(const std::exception& ex) { std::cerr<<"Simulation failure: "<<ex.what()<<"\n";return EXIT_FAILURE; }

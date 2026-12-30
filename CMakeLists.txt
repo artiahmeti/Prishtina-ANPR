@@ -47,6 +47,9 @@ add_library(prishtina_core
   src/rules/zone_manager.cpp
   src/rules/violation_engine.cpp
   src/legal/legal_engine.cpp
+  src/anpr/plate_recognizer.cpp
+  src/evidence/evidence_package.cpp
+  src/database/event_store.cpp
 )
 target_include_directories(prishtina_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(prishtina_core PUBLIC prishtina_foundation)
@@ -68,4 +71,4 @@ if(ANPR_BUILD_TESTS)
   set_tests_properties(anpr_simulation_tests PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
 
-message(STATUS "Configured Phase 2 C++ core; model execution is optional")
+message(STATUS "Configured Phase 2 core plus Phase 3 ANPR voting, evidence integrity, and SQLite persistence")
