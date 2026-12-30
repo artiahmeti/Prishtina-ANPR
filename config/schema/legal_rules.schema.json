@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/prishtina-anpr/legal_rules.schema.json",
+  "type": "object",
+  "required": ["schema_version", "ruleset_id", "ruleset_version", "require_verified_provision", "require_human_review", "mappings", "exceptions", "penalties"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "ruleset_id": {"type": "string", "minLength": 1},
+    "ruleset_version": {"type": "integer", "minimum": 1},
+    "effective_from_utc": {"type": ["string", "null"], "format": "date-time"},
+    "require_verified_provision": {"const": true},
+    "require_human_review": {"const": true},
+    "technical_thresholds_are_not_legal_findings": {"const": true},
+    "mappings": {"type": "array"}, "exceptions": {"type": "array"}, "penalties": {"type": "array"},
+    "unresolved_status": {"const": "LEGAL_REFERENCE_UNVERIFIED"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "kosovo-prishtina-initial-unverified",
+  "ruleset_version": 1,
+  "effective_from_utc": null,
+  "require_verified_provision": true,
+  "require_human_review": true,
+  "technical_thresholds_are_not_legal_findings": true,
+  "mappings": [],
+  "exceptions": [],
+  "penalties": [],
+  "unresolved_status": "LEGAL_REFERENCE_UNVERIFIED"
+}

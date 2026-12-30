@@ -1,0 +1,8 @@
+/build/
+/cmake-build-*/
+/data/**
+!/data/.keep
+*.db
+*.db-shm
+*.db-wal
+*.log

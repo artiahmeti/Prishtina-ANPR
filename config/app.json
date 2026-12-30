@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "environment": "development",
+  "timezone": "UTC",
+  "simulation_mode": true,
+  "paths": {
+    "database": "data/events.db",
+    "evidence_root": "data/evidence",
+    "logs": "data/logs"
+  },
+  "retention": {
+    "pending_review_days": 30,
+    "resolved_event_days": 90,
+    "policy_id": "UNSET_DEPLOYMENT_POLICY"
+  },
+  "security": {
+    "require_authentication": true,
+    "allow_demo_identity": false,
+    "secret_source": "environment_or_os_secret_store",
+    "evidence_access_log": true
+  }
+}
