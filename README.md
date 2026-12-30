@@ -207,8 +207,8 @@ Development is organized into four phases:
 | Phase | Scope | Status |
 |---|---|---|
 | 01 | Architecture, configurations, database and legal foundation | <img src="https://img.shields.io/badge/Prepared-success?style=flat-square" /> |
-| 02 | C++ core, video ingestion, detection, tracking and rules | <img src="https://img.shields.io/badge/Planned-lightgrey?style=flat-square" /> |
-| 03 | ANPR, OCR, evidence generation and database integration | <img src="https://img.shields.io/badge/Planned-lightgrey?style=flat-square" /> |
+| 02 | C++ core, video ingestion, detection, tracking and rules | Implemented; local build depends on listed system packages |
+| 03 | ANPR, OCR, evidence generation and database integration | In progress: plate voting, OCR interface, evidence hashing/package writer, and SQLite event persistence |
 | 04 | Calibration tools, REST API and operator dashboard | <img src="https://img.shields.io/badge/Planned-lightgrey?style=flat-square" /> |
 
 ## Getting Started
@@ -250,7 +250,7 @@ Build instructions will be finalized as the C++ core and dependency integration 
 <details>
 <summary><strong>Current implementation status</strong></summary>
 
-**Phase 1 — Foundation prepared**
+**Phase 1 — Foundation prepared; Phase 2 — Core implemented**
 
 - System architecture.
 - Project structure.
@@ -260,7 +260,7 @@ Build instructions will be finalized as the C++ core and dependency integration 
 - Legal source register.
 - Initial engineering documentation.
 
-**Upcoming:** C++ processing engine and deterministic simulation environment.
+Phase 2 includes the C++ processing engine and deterministic simulation environment. Phase 3 has started with recognition voting, a provider contract, evidence package integrity, and SQLite event persistence. Phase 3 still needs image localization/preprocessing/concrete OCR adapters and end-to-end tests. Phase 4 (calibration, authenticated REST API, dashboard, and exports) remains unimplemented.
 
 The project is not yet an operational traffic monitoring or enforcement application. Planned capabilities will be marked as implemented only after development and testing.
 
