@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/prishtina-anpr/cameras.schema.json",
+  "type": "object",
+  "required": ["schema_version", "cameras"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "cameras": {"type": "array", "items": {"type": "object", "required": ["camera_id", "enabled", "source_type", "uri_secret_ref", "target_fps", "frame_queue_capacity", "timestamp_source"], "properties": {"camera_id": {"type": "string", "minLength": 1}, "enabled": {"type": "boolean"}, "source_type": {"enum": ["rtsp", "file", "synthetic"]}, "uri_secret_ref": {"type": "string"}, "loop_file": {"type": "boolean"}, "target_fps": {"type": "number", "exclusiveMinimum": 0}, "frame_queue_capacity": {"type": "integer", "minimum": 1}, "max_reconnect_delay_seconds": {"type": "number", "minimum": 0}, "timestamp_source": {"enum": ["camera_utc", "system_receive_utc"]}, "calibration_width": {"type": "integer", "minimum": 1}, "calibration_height": {"type": "integer", "minimum": 1}}, "additionalProperties": false}}
+  },
+  "additionalProperties": false
+}

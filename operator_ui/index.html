@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prishtina ANPR | Case review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div><p class="eyebrow">PRISHTINA · ENFORCEMENT CORE</p><h1>Case review</h1></div><div class="auth"><span id="identity">Signed out</span><button id="signout" class="quiet" hidden>Sign out</button></div></header>
+  <main>
+    <section id="login" class="panel login"><h2>Operator sign in</h2><p>Use a deployment-issued review token. This page does not create operator accounts.</p><form id="login-form"><label>Bearer token<input id="token" type="password" autocomplete="current-password" required></label><button>Sign in</button></form><p id="login-error" class="error" role="alert"></p></section>
+    <div id="workspace" hidden>
+      <section class="stats" id="stats" aria-live="polite"></section>
+      <div class="layout">
+        <section class="panel queue"><div class="section-head"><div><p class="eyebrow">REVIEW QUEUE</p><h2>Potential cases</h2></div><button id="refresh" class="quiet">Refresh</button></div>
+          <form id="filters" class="filters"><label>Status<select id="status"><option value="">All statuses</option><option>PENDING_REVIEW</option><option>APPROVED</option><option>REJECTED</option><option>EVIDENCE_INVALID</option><option>ARCHIVED</option></select></label><label>Camera<input id="camera" maxlength="80" placeholder="Any camera"></label><label>From (UTC)<input id="from" type="datetime-local"></label><label>To (UTC)<input id="to" type="datetime-local"></label><button>Filter</button></form>
+          <div id="events" class="event-list"></div><div class="pagination"><button id="previous" class="quiet">Previous</button><span id="page-label">0 cases</span><button id="next" class="quiet">Next</button></div>
+        </section>
+        <section class="panel review"><p class="eyebrow">HUMAN REVIEW REQUIRED</p><h2 id="detail-title">Select a case</h2><div id="detail"><p class="muted">Potential detections are technical candidates. They do not establish an offence.</p></div><div id="images" class="images"></div>
+          <form id="decision" hidden><label>Corrected plate <span class="muted">(optional)</span><input id="corrected" maxlength="16" autocomplete="off" placeholder="Original OCR is retained"></label><label>Rejection reason <span class="muted">(required to reject)</span><textarea id="reason" rows="3" maxlength="2000"></textarea></label><div class="actions"><button id="approve" type="button">Approve case</button><button id="reject" type="button" class="danger">Reject case</button></div><p id="decision-status" role="status"></p></form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>Evidence access and operator decisions are recorded by the review service. A verified hash detects changes against stored digests; it does not prove camera authenticity or legal admissibility.</footer>
+</body>
+</html>
